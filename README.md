@@ -1,0 +1,151 @@
+# Windows Server Full Lab - FINAL.LOCAL
+
+Final exam lab for the Windows Server course (MCSA). Every task below is documented step by step with screenshots.
+
+## Lab environment
+
+| Item | Value |
+|---|---|
+| Domain | `FINAL.LOCAL` |
+| Primary domain controller | `PDC` - 192.168.1.2/24 |
+| Additional domain controller (Server Core) | `ADC` - 192.168.1.3/24 |
+| Gateway | 192.168.1.1 |
+| Departments (OUs) | HR, Sales, Dev, IT |
+
+## Contents
+
+1. [Domain environment](#task-1---domain-environment)
+2. [Organizational Units](#task-2---organizational-units)
+3. [Users and groups](#task-3---users-and-groups)
+4. [Password policy](#task-4---password-policy)
+5. [Account lockout policy](#task-5---account-lockout-policy)
+6. [Remote Desktop via Group Policy](#task-6---remote-desktop-via-group-policy)
+7. [Remote Assistance](#task-7---remote-assistance)
+8. [Restrictions: external storage, Task Manager, Control Panel](#task-8---restrictions-external-storage-task-manager-control-panel)
+9. [DHCP scope](#task-9---dhcp-scope)
+10. [DHCP failover and Additional Domain Controller (ADC)](#task-10---dhcp-failover-and-additional-domain-controller-adc)
+11. [IIS web server on PDC and Core](#task-11---iis-web-server-on-pdc-and-core)
+12. [DNS load balancing for www.final.local](#task-12---dns-load-balancing-for-wwwfinallocal)
+13. [Shared folder for Dev and HR with file screening](#task-13---shared-folder-for-dev-and-hr-with-file-screening)
+14. [Mapped network drive for Dev and HR](#task-14---mapped-network-drive-for-dev-and-hr)
+15. [Public mapped drive with 2 GB quota](#task-15---public-mapped-drive-with-2-gb-quota)
+16. [Printer with black and white and time restriction](#task-16---printer-with-black-and-white-and-time-restriction)
+17. [Active Directory Recycle Bin](#task-17---active-directory-recycle-bin)
+18. [Join a client machine to the domain](#task-18---join-a-client-machine-to-the-domain)
+19. [Daily full server backup](#task-19---daily-full-server-backup)
+
+---
+
+## Task 1 - Domain environment
+
+**Requirement:** Create a domain environment with the domain name `FINAL.LOCAL` on a server named `PDC`, with IP address 192.168.1.2/24 and gateway 192.168.1.1.
+
+_Screenshots to be added._
+
+## Task 2 - Organizational Units
+
+**Requirement:** Create a separate OU for each department: HR, Sales, Dev and IT.
+
+_Screenshots to be added._
+
+## Task 3 - Users and groups
+
+**Requirement:** Create users in each department, create a separate group for each department and add the users to their department group.
+
+_Screenshots to be added._
+
+## Task 4 - Password policy
+
+**Requirement:** Passwords must change every 60 days, have a minimum length of 6 characters, meet complexity requirements, and the last 3 passwords are remembered.
+
+_Screenshots to be added._
+
+## Task 5 - Account lockout policy
+
+**Requirement:** Lock the account for 1 hour after 4 wrong password attempts.
+
+_Screenshots to be added._
+
+## Task 6 - Remote Desktop via Group Policy
+
+**Requirement:** Enable Remote Desktop for all domain computers using Group Policy.
+
+_Screenshots to be added._
+
+## Task 7 - Remote Assistance
+
+**Requirement:** Allow Remote Assistance for all computers and assign the IT group as helpers.
+
+_Screenshots to be added._
+
+## Task 8 - Restrictions: external storage, Task Manager, Control Panel
+
+**Requirement:** Prohibit access to all external storage, Task Manager and Control Panel.
+
+_Screenshots to be added._
+
+## Task 9 - DHCP scope
+
+**Requirement:** Create a DHCP scope from 192.168.1.40 to 192.168.1.230 (/24), exclude the range from .80 to .85, with a lease duration of 10 days.
+
+_Screenshots to be added._
+
+## Task 10 - DHCP failover and Additional Domain Controller (ADC)
+
+**Requirement:** Configure DHCP failover on a Windows Server Core machine named `ADC` and make it an Additional Domain Controller with IP address 192.168.1.3.
+
+_Screenshots to be added._
+
+## Task 11 - IIS web server on PDC and Core
+
+**Requirement:** Install the web server (IIS) on PDC and on the Core server, with the default IIS page.
+
+_Screenshots to be added._
+
+## Task 12 - DNS load balancing for www.final.local
+
+**Requirement:** Using DNS, create load balancing for `www.final.local` across the two IP addresses 192.168.1.2 and 192.168.1.3.
+
+_Screenshots to be added._
+
+## Task 13 - Shared folder for Dev and HR with file screening
+
+**Requirement:** Create a shared folder for Dev and HR where users can create and edit but cannot delete, and prevent users from adding audio, video and executable files.
+
+_Screenshots to be added._
+
+## Task 14 - Mapped network drive for Dev and HR
+
+**Requirement:** Create a mapped network drive for the Dev and HR departments.
+
+_Screenshots to be added._
+
+## Task 15 - Public mapped drive with 2 GB quota
+
+**Requirement:** Create a mapped network drive for a public folder where all domain users can edit, with a maximum quota of 2 GB.
+
+_Screenshots to be added._
+
+## Task 16 - Printer with black and white and time restriction
+
+**Requirement:** Add a printer for all domain users, with black and white printing only, available from 9:00 AM to 4:00 PM only.
+
+_Screenshots to be added._
+
+## Task 17 - Active Directory Recycle Bin
+
+**Requirement:** Enable the Active Directory Recycle Bin.
+
+_Screenshots to be added._
+
+## Task 18 - Join a client machine to the domain
+
+**Requirement:** Join a client machine to the domain.
+
+_Screenshots to be added._
+
+## Task 19 - Daily full server backup
+
+**Requirement:** Create a full server backup every day at 11:00 PM for the main server, with the backup destination on ADC.
+
+_Screenshots to be added._
