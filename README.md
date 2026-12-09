@@ -40,7 +40,36 @@ Final exam lab for the Windows Server course (MCSA). Every task below is documen
 
 **Requirement:** Create a domain environment with the domain name `FINAL.LOCAL` on a server named `PDC`, with IP address 192.168.1.2/24 and gateway 192.168.1.1.
 
-_Screenshots to be added._
+### Steps
+
+1. **Create the VM** in VMware Workstation (Typical configuration) and name it `PDC`.
+2. **Set the hardware:** 4 GB RAM, 2 processors, network adapter on Host-only, and the Windows Server 2025 ISO attached to the CD/DVD drive.
+
+   ![VM hardware](images/task-01/01-vm-hardware.png)
+
+3. **Install Windows Server 2025 Datacenter (Desktop Experience).** Choose *Install Windows Server*, select the image, set the Administrator password, then install VMware Tools (VM > Install VMware Tools).
+4. **Rename the computer to `PDC`** and set the time zone to (UTC+01:00) Amsterdam, Berlin, Bern, Rome, Stockholm, Vienna.
+5. **Set a static IP** on Ethernet0:
+
+   | Setting | Value |
+   |---|---|
+   | IP address | 192.168.1.2 |
+   | Subnet mask | 255.255.255.0 |
+   | Default gateway | 192.168.1.1 |
+   | Preferred DNS | 192.168.1.2 |
+
+   ![Static IP](images/task-01/02-static-ip.png)
+
+6. **Install the AD DS role:** Server Manager > Add roles and features > Active Directory Domain Services > Add Features > Install.
+7. **Promote the server:** click *Promote this server to a domain controller*, choose *Add a new forest*, and enter the root domain name `FINAL.LOCAL`. Finish the wizard (set the DSRM password) and let the server restart.
+
+   ![New forest FINAL.LOCAL](images/task-01/03-new-forest.png)
+
+### Result
+
+`PDC` is in the domain `FINAL.LOCAL` with IP 192.168.1.2.
+
+![Result](images/task-01/04-result.png)
 
 ## Task 2 - Organizational Units
 
