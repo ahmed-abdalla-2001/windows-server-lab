@@ -75,7 +75,20 @@ Final exam lab for the Windows Server course (MCSA). Every task below is documen
 
 **Requirement:** Create a separate OU for each department: HR, Sales, Dev and IT.
 
-_Screenshots to be added._
+### Steps
+
+1. Open **Server Manager > Tools > Active Directory Users and Computers**.
+2. Right-click the domain `FINAL.LOCAL` > **New > Organizational Unit**.
+
+   ![New OU](images/task-02/01-new-ou.png)
+
+3. Enter the name and click OK. Repeat for all four: `HR`, `Sales`, `Dev`, `IT`.
+
+### Result
+
+The four OUs `HR`, `Sales`, `Dev` and `IT` exist under `FINAL.LOCAL`.
+
+![OUs](images/task-02/02-result.png)
 
 ## Task 3 - Users and groups
 
