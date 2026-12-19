@@ -180,7 +180,24 @@ Users can be created one by one in the GUI (manual) or in bulk from a CSV file w
 
 **Requirement:** Lock the account for 1 hour after 4 wrong password attempts.
 
-_Screenshots to be added._
+### Steps
+
+1. Open **Group Policy Management**, right-click **Default Domain Policy** (under `FINAL.LOCAL`) > **Edit**.
+2. Go to **Computer Configuration > Policies > Windows Settings > Security Settings > Account Policies > Account Lockout Policy**.
+3. Double-click each policy, tick *Define this policy setting*, set the value and click OK:
+
+   | Policy | Value |
+   |---|---|
+   | Account lockout duration | 60 minutes |
+   | Account lockout threshold | 4 invalid logon attempts |
+
+   ![Account lockout threshold](images/task-05/01-lockout-threshold.png)
+
+   Windows also sets *Reset account lockout counter after* to 10 minutes and enables *Allow Administrator account lockout* once the threshold is defined.
+
+### Result
+
+![Account lockout result](images/task-05/02-result.png)
 
 ## Task 6 - Remote Desktop via Group Policy
 
