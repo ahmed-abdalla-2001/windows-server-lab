@@ -263,7 +263,33 @@ Both policies are enabled with `Final\IT-group` as helpers, the feature installe
 
 **Requirement:** Prohibit access to all external storage, Task Manager and Control Panel.
 
-_Screenshots to be added._
+### Steps
+
+Create three GPOs linked to `FINAL.LOCAL` (right-click `FINAL.LOCAL` > **Create a GPO in this domain, and Link it here...**): `disable-external-storage`, `disable-task-manager` and `disable-control-panel`. Right-click each one > **Edit** and set:
+
+1. **External storage** (`disable-external-storage`): **Administrative Templates > System > Removable Storage Access** > **All Removable Storage classes: Deny all access** > **Enabled**.
+
+   ![Deny all removable storage access](images/task-08/01-deny-removable-storage.png)
+
+   Right-click the GPO in Group Policy Management and tick **Enforced** so the restriction is not overridden.
+
+   ![Enforced](images/task-08/02-enforced.png)
+
+2. **Task Manager** (`disable-task-manager`): **User Configuration > Policies > Administrative Templates > System > Ctrl+Alt+Del Options** > **Remove Task Manager** > **Enabled**.
+
+   ![Remove Task Manager](images/task-08/03-remove-task-manager.png)
+
+3. **Control Panel** (`disable-control-panel`): **User Configuration > Policies > Administrative Templates > Control Panel** > **Prohibit access to Control Panel and PC settings** > **Enabled**.
+
+   ![Prohibit access to Control Panel](images/task-08/04-prohibit-control-panel.png)
+
+### Apply and verify
+
+On a domain-joined client, sign in as a domain user and run `gpupdate /force`; sign out and in again if the user settings do not show up. Then check that a USB drive cannot be opened, Task Manager shows a "disabled by your administrator" message, and Control Panel will not start.
+
+### Result
+
+All three policies are enabled and apply to domain users.
 
 ## Task 9 - DHCP scope
 
