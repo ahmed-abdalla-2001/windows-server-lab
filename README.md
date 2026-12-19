@@ -227,7 +227,37 @@ Three inbound rules are enabled and set to Allow: Remote Desktop User Mode (UDP-
 
 **Requirement:** Allow Remote Assistance for all computers and assign the IT group as helpers.
 
-_Screenshots to be added._
+### Steps
+
+1. In **Group Policy Management**, right-click `FINAL.LOCAL` > **Create a GPO in this domain, and Link it here...**, name it `allow-remote-assistance`, then right-click it > **Edit**.
+2. Go to **Computer Configuration > Policies > Administrative Templates > System > Remote Assistance**.
+3. Open **Configure Offer Remote Assistance**:
+   - Select **Enabled**.
+   - Permit remote control: **Allow helpers to remotely control the computer**.
+   - Click **Show...** next to Helpers and add `Final\IT-group`.
+   - Click OK.
+
+   ![Offer Remote Assistance with IT-group as helpers](images/task-07/01-offer-remote-assistance.png)
+
+4. Open **Configure Solicited Remote Assistance**:
+   - Select **Enabled**.
+   - Permit remote control: **Allow helpers to remotely control the computer**.
+   - Maximum ticket time: 1 hour, email method: Simple MAPI.
+   - Click OK.
+
+   ![Solicited Remote Assistance](images/task-07/02-solicited-remote-assistance.png)
+
+5. Install the feature on the server: **Server Manager > Manage > Add Roles and Features** > **Features** > tick **Remote Assistance** > Next > Install.
+
+   ![Install the Remote Assistance feature](images/task-07/03-install-feature.png)
+
+6. Open the firewall for it. In the GPO go to **Computer Configuration > Policies > Windows Settings > Security Settings > Windows Defender Firewall with Advanced Security > Inbound Rules**, right-click > **New Rule...** > **Predefined: Remote Assistance** > Next > allow the connection > Finish.
+
+### Result
+
+Both policies are enabled with `Final\IT-group` as helpers, the feature installed successfully on `PDC.FINAL.LOCAL`, and six Remote Assistance inbound rules are enabled and set to Allow (DCOM-In, SSDP UDP-In, PNRP-In, RA Server TCP-In, SSDP TCP-In, TCP-In).
+
+![Remote Assistance firewall rules](images/task-07/04-firewall-rules.png)
 
 ## Task 8 - Restrictions: external storage, Task Manager, Control Panel
 
