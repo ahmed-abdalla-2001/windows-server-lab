@@ -172,6 +172,10 @@ Users can be created one by one in the GUI (manual) or in bulk from a CSV file w
    | Password must meet complexity requirements | Enabled |
    | Enforce password history | 3 passwords remembered |
 
+### Apply and verify on a client computer
+
+Clients refresh Group Policy on their own about every 90 minutes. To apply it immediately, sign in on a domain-joined client and run `gpupdate /force` in Command Prompt or PowerShell, then check the effective policy with `net accounts /domain`.
+
 ### Result
 
 ![Password policy result](images/task-04/02-result.png)
@@ -195,6 +199,10 @@ Users can be created one by one in the GUI (manual) or in bulk from a CSV file w
 
    Windows also sets *Reset account lockout counter after* to 10 minutes and enables *Allow Administrator account lockout* once the threshold is defined.
 
+### Apply and verify
+
+Run `gpupdate /force` on a client, then `net accounts /domain` should show the lockout threshold (4) and duration (60 minutes).
+
 ### Result
 
 ![Account lockout result](images/task-05/02-result.png)
@@ -216,6 +224,10 @@ Users can be created one by one in the GUI (manual) or in bulk from a CSV file w
 4. Open the firewall for Remote Desktop:
    **Computer Configuration > Policies > Windows Settings > Security Settings > Windows Defender Firewall with Advanced Security > Inbound Rules**.
    Right-click > **New Rule...** > **Predefined: Remote Desktop** > Next > allow the connection > Finish.
+
+### Apply and verify
+
+This is a computer policy: run `gpupdate /force` on the target computer (restart if it does not apply), then connect to it from another machine with `mstsc /v:<computer-name>`.
 
 ### Result
 
@@ -252,6 +264,10 @@ Three inbound rules are enabled and set to Allow: Remote Desktop User Mode (UDP-
    ![Install the Remote Assistance feature](images/task-07/03-install-feature.png)
 
 6. Open the firewall for it. In the GPO go to **Computer Configuration > Policies > Windows Settings > Security Settings > Windows Defender Firewall with Advanced Security > Inbound Rules**, right-click > **New Rule...** > **Predefined: Remote Assistance** > Next > allow the connection > Finish.
+
+### Apply and verify
+
+After `gpupdate /force` on a client, **System Properties > Remote** shows Remote Assistance allowed, and an IT-group member can offer help with `msra /offerra`.
 
 ### Result
 
