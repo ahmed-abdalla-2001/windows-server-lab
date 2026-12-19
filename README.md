@@ -94,7 +94,50 @@ The four OUs `HR`, `Sales`, `Dev` and `IT` exist under `FINAL.LOCAL`.
 
 **Requirement:** Create users in each department, create a separate group for each department and add the users to their department group.
 
-_Screenshots to be added._
+The steps below show the **IT** department. Users are created in bulk from a CSV file with PowerShell.
+
+### Steps
+
+1. **Prepare `users.csv`** with the columns `FirstName`, `LastName`, `FullName`, `UserLoginName`, `Password` (5 users: Lukas Mueller, Anna Schmidt, Maximilian Schneider, Julia Fischer, Jonas Weber). Copy it to the Desktop of `PDC`.
+2. **Open PowerShell ISE as administrator** (Start > search *Windows PowerShell ISE* > Run as administrator).
+3. **Run the script.** It reads the CSV and creates each user, enabled, inside the `IT` OU:
+
+   ```powershell
+   Import-Module ActiveDirectory
+
+   $Users = Import-Csv -Path "C:\Users\Administrator\Desktop\users.csv"
+
+   foreach ($User in $Users) {
+       $SecurePassword = ConvertTo-SecureString $User.Password -AsPlainText -Force
+
+       New-ADUser `
+           -Name $User.FullName `
+           -GivenName $User.FirstName `
+           -Surname $User.LastName `
+           -SamAccountName $User.UserLoginName `
+           -UserPrincipalName "$($User.UserLoginName)@final.local" `
+           -AccountPassword $SecurePassword `
+           -Path "OU=IT,DC=Final,DC=local" `
+           -Enabled $true `
+           -ChangePasswordAtLogon $false
+   }
+   ```
+
+4. **Check the users** in Active Directory Users and Computers > `IT` OU.
+
+   ![Users in IT OU](images/task-03/01-users-in-it-ou.png)
+
+5. **Create the group:** right-click `FINAL.LOCAL` > New > Group. Name `IT-group`, scope **Global**, type **Security**.
+
+   ![Create IT-group](images/task-03/02-create-group.png)
+
+6. **Add the users:** open the `IT` OU, select all five users, right-click > **Add to a group...** and choose `IT-group`.
+
+### Result
+
+`IT-group` has all five IT users as members.
+
+![IT-group members](images/task-03/03-group-members.png)
 
 ## Task 4 - Password policy
 
