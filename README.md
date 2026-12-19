@@ -650,7 +650,7 @@ The Recycle Bin is enabled for the forest. Deleted users, groups and OUs now go 
 
 ### Steps
 
-The client is a Windows 11 Pro VM (`Win11`). It must resolve `final.local`, so its DNS server is the PDC (192.168.1.2), which the DHCP scope from Task 9 hands out.
+The client is a Windows 11 Pro VM (`Win11`). It must be able to resolve `final.local`, so its DNS server must be the PDC (192.168.1.2).
 
 1. On the client open **Settings > System > About > Domain or workgroup** (System Properties > **Computer Name** tab).
 2. Click **Change...**
