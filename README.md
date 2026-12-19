@@ -471,7 +471,48 @@ The zone `FINAL.LOCAL` contains two Host (A) records named `www`, pointing to 19
 
 **Requirement:** Create a shared folder for Dev and HR where users can create and edit but cannot delete, and prevent users from adding audio, video and executable files.
 
-_Screenshots to be added._
+### Steps
+
+**1. Create and share the folder**
+
+1. Create the folder `C:\Shared` on the PDC.
+2. Right-click it > **Properties > Sharing > Advanced Sharing...** > tick **Share this folder**, share name `Shared`.
+3. Click **Permissions > Add** and add `HR-group` and `Dev-group`.
+
+   ![Share the folder](images/task-13/02-share.png)
+
+**2. NTFS permissions: create and edit, no delete**
+
+1. **Properties > Security > Advanced** > **Disable inheritance** > **Convert inherited permissions into explicit permissions on this object**.
+
+   ![Disable inheritance](images/task-13/03-disable-inheritance.png)
+
+2. **Add > Select a principal** > `IT-group` > Allow **Full control** on this folder, subfolders and files.
+3. **Add > Select a principal** > `Dev-group` > Allow, applies to this folder, subfolders and files, **Show advanced permissions**: tick everything except **Delete**, **Delete subfolders and files**, **Change permissions** and **Take ownership**.
+
+   ![Dev-group permissions without delete](images/task-13/04-dev-permissions.png)
+
+4. Repeat step 3 for `HR-group`.
+
+**3. Block audio, video and executable files (FSRM)**
+
+1. **Server Manager > Manage > Add Roles and Features** > **File and Storage Services > File and iSCSI Services** > tick **File Server Resource Manager** > Add Features > Install.
+
+   ![Install FSRM](images/task-13/01-install-fsrm.png)
+
+2. **Tools > File Server Resource Manager > File Screening Management > File Screens > Create File Screen...**
+3. File screen path: `C:\Shared`. Select **Define custom file screen properties** > **Custom Properties...**:
+   - Screening type: **Active screening** (do not allow users to save unauthorized files)
+   - File groups: **Audio and Video Files** and **Executable Files**
+4. OK > **Create**.
+
+   ![Create the file screen](images/task-13/05-file-screen.png)
+
+### Result
+
+`C:\Shared` shows an **Active** file screen that blocks Audio and Video Files and Executable Files.
+
+![File screen result](images/task-13/06-result.png)
 
 ## Task 14 - Mapped network drive for Dev and HR
 
