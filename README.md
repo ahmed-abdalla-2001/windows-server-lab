@@ -94,9 +94,19 @@ The four OUs `HR`, `Sales`, `Dev` and `IT` exist under `FINAL.LOCAL`.
 
 **Requirement:** Create users in each department, create a separate group for each department and add the users to their department group.
 
-The steps below show the **IT** department. Users are created in bulk from a CSV file with PowerShell.
+Users can be created one by one in the GUI (manual) or in bulk from a CSV file with PowerShell. Both methods are shown below.
 
-### Steps
+### Method 1 - Manual (example: Sales OU)
+
+1. Open **Server Manager > Tools > Active Directory Users and Computers**.
+2. Right-click the `Sales` OU > **New > User**.
+3. Enter the first name, last name and user logon name (`@FINAL.LOCAL`). Example shown: `max.mustermann`.
+
+   ![New user in Sales OU](images/task-03/00-new-user-manual.png)
+
+4. Click **Next**, set the password and finish the wizard.
+
+### Method 2 - Bulk with PowerShell (example: IT OU)
 
 1. **Prepare `users.csv`** with the columns `FirstName`, `LastName`, `FullName`, `UserLoginName`, `Password` (5 users: Lukas Mueller, Anna Schmidt, Maximilian Schneider, Julia Fischer, Jonas Weber). Copy it to the Desktop of `PDC`.
 2. **Open PowerShell ISE as administrator** (Start > search *Windows PowerShell ISE* > Run as administrator).
@@ -127,11 +137,13 @@ The steps below show the **IT** department. Users are created in bulk from a CSV
 
    ![Users in IT OU](images/task-03/01-users-in-it-ou.png)
 
-5. **Create the group:** right-click `FINAL.LOCAL` > New > Group. Name `IT-group`, scope **Global**, type **Security**.
+### Groups (example: IT)
+
+1. **Create the group:** right-click `FINAL.LOCAL` > New > Group. Name `IT-group`, scope **Global**, type **Security**.
 
    ![Create IT-group](images/task-03/02-create-group.png)
 
-6. **Add the users:** open the `IT` OU, select all five users, right-click > **Add to a group...** and choose `IT-group`.
+2. **Add the users:** open the `IT` OU, select all five users, right-click > **Add to a group...** and choose `IT-group`.
 
 ### Result
 
