@@ -203,7 +203,25 @@ Users can be created one by one in the GUI (manual) or in bulk from a CSV file w
 
 **Requirement:** Enable Remote Desktop for all domain computers using Group Policy.
 
-_Screenshots to be added._
+### Steps
+
+1. Open **Group Policy Management**, right-click `FINAL.LOCAL` > **Create a GPO in this domain, and Link it here...** and name it `enable-remote-desktop`.
+2. Right-click the new GPO > **Edit**.
+3. Enable Remote Desktop connections:
+   **Computer Configuration > Policies > Administrative Templates > Windows Components > Remote Desktop Services > Remote Desktop Session Host > Connections**.
+   Open **Allow users to connect remotely by using Remote Desktop Services**, select **Enabled** and click OK.
+
+   ![Allow remote connections](images/task-06/01-allow-remote-connections.png)
+
+4. Open the firewall for Remote Desktop:
+   **Computer Configuration > Policies > Windows Settings > Security Settings > Windows Defender Firewall with Advanced Security > Inbound Rules**.
+   Right-click > **New Rule...** > **Predefined: Remote Desktop** > Next > allow the connection > Finish.
+
+### Result
+
+Three inbound rules are enabled and set to Allow: Remote Desktop User Mode (UDP-In), User Mode (TCP-In) and Shadow (TCP-In), on port 3389.
+
+![Remote Desktop firewall rules](images/task-06/02-firewall-rules.png)
 
 ## Task 7 - Remote Assistance
 
