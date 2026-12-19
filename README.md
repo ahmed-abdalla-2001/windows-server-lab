@@ -309,9 +309,36 @@ All three policies are enabled and apply to domain users.
 
 ## Task 9 - DHCP scope
 
-**Requirement:** Create a DHCP scope from 192.168.1.40 to 192.168.1.230 (/24), exclude the range from .80 to .85, with a lease duration of 10 days.
+**Requirement:** Create a DHCP scope from 192.168.1.40 to 192.168.1.230, exclude 192.168.1.80 to 192.168.1.85, and set a 10-day lease.
 
-_Screenshots to be added._
+### Steps
+
+1. **Server Manager > Manage > Add Roles and Features** > **Server Roles** > tick **DHCP Server** > Add Features > Next until Install.
+
+   ![Install the DHCP Server role](images/task-09/01-install-role.png)
+
+2. When the installation finishes, click **Complete DHCP configuration** and finish the post-install wizard. It creates the DHCP security groups and authorizes the server in Active Directory.
+3. Open **Tools > DHCP**, expand `pdc.final.local`, right-click **IPv4** > **New Scope...** and name it `final-scope`.
+4. IP address range: start `192.168.1.40`, end `192.168.1.230`, subnet mask `255.255.255.0` (length 24).
+
+   ![Scope address range](images/task-09/02-ip-range.png)
+
+5. Exclusions: add the range `192.168.1.80` to `192.168.1.85`.
+
+   ![Excluded range](images/task-09/03-exclusion.png)
+
+6. Lease duration: **Days = 10**, Hours = 0, Minutes = 0.
+
+   ![Lease duration](images/task-09/04-lease.png)
+
+7. Configure DHCP options: router (default gateway) `192.168.1.1`, parent domain `FINAL.LOCAL`, DNS server `192.168.1.2`.
+8. Activate the scope: **Yes, I want to activate this scope now** > Finish.
+
+### Result
+
+Under **Scope [192.168.1.0] final-scope > Address Pool**, the distribution range is 192.168.1.40 to 192.168.1.230 and 192.168.1.80 to 192.168.1.85 is shown as excluded.
+
+![Address pool](images/task-09/05-result.png)
 
 ## Task 10 - DHCP failover and Additional Domain Controller (ADC)
 
