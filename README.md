@@ -155,7 +155,26 @@ Users can be created one by one in the GUI (manual) or in bulk from a CSV file w
 
 **Requirement:** Passwords must change every 60 days, have a minimum length of 6 characters, meet complexity requirements, and the last 3 passwords are remembered.
 
-_Screenshots to be added._
+### Steps
+
+1. Open **Server Manager > Tools > Group Policy Management**.
+2. Expand **Forest: FINAL.LOCAL > Domains > FINAL.LOCAL**, right-click **Default Domain Policy** > **Edit**.
+
+   ![Edit Default Domain Policy](images/task-04/01-edit-default-domain-policy.png)
+
+3. Go to **Computer Configuration > Policies > Windows Settings > Security Settings > Account Policies > Password Policy**.
+4. Double-click each policy, tick *Define this policy setting*, set the value and click OK:
+
+   | Policy | Value |
+   |---|---|
+   | Maximum password age | 60 days |
+   | Minimum password length | 6 characters |
+   | Password must meet complexity requirements | Enabled |
+   | Enforce password history | 3 passwords remembered |
+
+### Result
+
+![Password policy result](images/task-04/02-result.png)
 
 ## Task 5 - Account lockout policy
 
