@@ -445,7 +445,27 @@ On the PDC, **IIS Manager** shows **Sites > Default Web Site** running, and brow
 
 **Requirement:** Using DNS, create load balancing for `www.final.local` across the two IP addresses 192.168.1.2 and 192.168.1.3.
 
-_Screenshots to be added._
+### Steps
+
+DNS round robin works by giving one name several A records. Both web servers from Task 11 (PDC and ADC) are used.
+
+1. Open **Tools > DNS** on the PDC and expand **Forward Lookup Zones > FINAL.LOCAL**.
+2. Right-click the zone > **New Host (A or AAAA)...**:
+   - Name: `www`
+   - IP address: `192.168.1.2` > **Add Host**.
+3. Add a second record with the same name: Name `www`, IP address `192.168.1.3` > **Add Host** > **Done**.
+
+   ![New host record](images/task-12/01-new-host.png)
+
+### Verify
+
+Run `nslookup www.final.local` on a client. Both addresses are returned, and their order rotates between queries (round robin is enabled by default in the DNS server properties, **Advanced** tab).
+
+### Result
+
+The zone `FINAL.LOCAL` contains two Host (A) records named `www`, pointing to 192.168.1.2 and 192.168.1.3.
+
+![Two www records](images/task-12/02-result.png)
 
 ## Task 13 - Shared folder for Dev and HR with file screening
 
