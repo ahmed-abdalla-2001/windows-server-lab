@@ -630,7 +630,19 @@ Sign in on a client as a domain user and run `gpupdate /force`. The printer `\\P
 
 **Requirement:** Enable the Active Directory Recycle Bin.
 
-_Screenshots to be added._
+### Steps
+
+1. Open **Tools > Active Directory Administrative Center** on the PDC.
+2. Select the domain `FINAL (local)` in the left pane.
+3. In the **Tasks** pane click **Enable Recycle Bin...**
+
+   ![Enable Recycle Bin](images/task-17/01-enable-recycle-bin.png)
+
+4. Confirm the warning (enabling it cannot be undone) and click OK, then refresh the console.
+
+### Result
+
+The Recycle Bin is enabled for the forest. Deleted users, groups and OUs now go to the **Deleted Objects** container and can be restored from there.
 
 ## Task 18 - Join a client machine to the domain
 
