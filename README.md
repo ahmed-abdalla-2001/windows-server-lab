@@ -518,7 +518,30 @@ The zone `FINAL.LOCAL` contains two Host (A) records named `www`, pointing to 19
 
 **Requirement:** Create a mapped network drive for the Dev and HR departments.
 
-_Screenshots to be added._
+### Steps
+
+1. In **Group Policy Management**, create a GPO named `shared-folder` and edit it.
+2. Go to **User Configuration > Preferences > Windows Settings > Drive Maps**, right-click > **New > Mapped Drive**.
+3. Set:
+   - Action: **Update**
+   - Location: `\\PDC\Shared`
+   - Label as: `Shared`
+   - Drive Letter: **Use** `S`
+
+   ![New Drive Properties](images/task-14/01-drive-properties.png)
+
+4. Click OK.
+5. Apply it only to Dev and HR users: select the GPO in Group Policy Management > **Scope > Security Filtering**, remove **Authenticated Users** and add `Dev-group` and `HR-group`.
+
+### Apply and verify
+
+On a domain-joined client, sign in as a Dev or HR user and run `gpupdate /force` (sign out and in if needed). The drive appears in **This PC > Network locations**.
+
+### Result
+
+The client shows the network drive **Shared (S:)**.
+
+![Mapped drive on the client](images/task-14/02-client-result.png)
 
 ## Task 15 - Public mapped drive with 2 GB quota
 
