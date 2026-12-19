@@ -587,7 +587,44 @@ The client shows the network drive **Public (P:)** with a size of 2.00 GB, which
 
 **Requirement:** Add a printer for all domain users, with black and white printing only, available from 9:00 AM to 4:00 PM only.
 
-_Screenshots to be added._
+### Steps
+
+**1. Install the print server**
+
+1. **Server Manager > Manage > Add Roles and Features** > tick **Print and Document Services** > Add Features > role service **Print Server** > Install.
+
+   ![Install Print and Document Services](images/task-16/01-install-print-services.png)
+
+**2. Add the printer**
+
+1. **Tools > Print Management > Print Servers > PDC (local)**, right-click **Printers** > **Add Printer...**
+
+   ![Add Printer](images/task-16/02-add-printer.png)
+
+2. Create the printer with the name `BlackWhite-Printer` and share it.
+3. Right-click the printer > **Printing Defaults...** and set the colour mode to **Black & White**.
+
+**3. Limit the hours**
+
+1. Right-click `BlackWhite-Printer` > **Properties > Advanced**.
+2. Select **Available from** `9:00 AM` **To** `4:00 PM` > OK.
+
+   ![Available 9 AM to 4 PM](images/task-16/03-availability.png)
+
+**4. Deploy it to all users with Group Policy**
+
+1. Right-click the printer > **Deploy with Group Policy...**
+2. **Browse...** > select (or create) the GPO `enable-printer-to-all` > tick **The users that this GPO applies to (per user)** > **Add** > OK.
+
+   ![Deploy with Group Policy](images/task-16/04-deploy-gpo.png)
+
+### Apply and verify
+
+Sign in on a client as a domain user and run `gpupdate /force`. The printer `\\PDC\BlackWhite-Printer` appears under **Printers & scanners**.
+
+### Result
+
+`BlackWhite-Printer` is shared from the PDC, available 9:00 AM to 4:00 PM, and deployed per user through `enable-printer-to-all`.
 
 ## Task 17 - Active Directory Recycle Bin
 
