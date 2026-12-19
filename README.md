@@ -344,7 +344,75 @@ Under **Scope [192.168.1.0] final-scope > Address Pool**, the distribution range
 
 **Requirement:** Configure DHCP failover on a Windows Server Core machine named `ADC` and make it an Additional Domain Controller with IP address 192.168.1.3.
 
-_Screenshots to be added._
+### Steps
+
+**1. Create the Server Core VM**
+
+1. In VMware Workstation create a new VM for Windows Server 2025 and, in Setup, select **Windows Server 2025 Datacenter** (without "Desktop Experience") to get Server Core.
+
+   ![Select the Core image](images/task-10/01-select-core-image.png)
+
+2. After setup, set the Administrator password when prompted. `sconfig` starts automatically.
+
+**2. Join the domain and rename (sconfig)**
+
+1. Option **1** (Domain/workgroup) > **D** > domain `Final.local` > user `Administrator` > enter the password.
+2. When asked to change the computer name, answer **Y** and enter `ADC`. Restart.
+
+   ![Join domain and rename](images/task-10/02-join-domain.png)
+
+**3. Set the network (sconfig)**
+
+1. Option **8** (Network settings) > select the adapter > **1** Set network adapter address > **S** (static): IP `192.168.1.3`, mask `255.255.255.0`, gateway `192.168.1.1`.
+
+   ![Static IP](images/task-10/03-static-ip.png)
+
+2. Option **2** Set DNS servers: first DNS server `192.168.1.2` (the PDC).
+
+**4. Manage ADC from the PDC**
+
+1. On the PDC open **Server Manager > Manage > Add Servers** (or **Add other servers to manage**), search `ADC` in Active Directory and add it.
+2. In **All Servers**, right-click `ADC` > **Add Roles and Features** to install roles remotely.
+
+   ![Add roles on ADC](images/task-10/04-add-roles-remotely.png)
+
+**5. Install DHCP on ADC**
+
+1. Select the **DHCP Server** role for `ADC.FINAL.LOCAL` and install it.
+2. Click **Complete DHCP configuration** and finish the wizard (creates the security groups and authorizes the server).
+
+**6. Configure DHCP failover on the PDC**
+
+1. Open **DHCP** on the PDC, right-click **Scope [192.168.1.0] final-scope** > **Configure Failover...** and select the scope.
+2. Partner server: `adc.final.local` (192.168.1.3).
+3. Create the relationship:
+   - Relationship name: `PDC-ADC-Failover`
+   - Maximum client lead time: 1 hour
+   - Mode: **Hot standby**, partner role **Standby**, 5% of addresses reserved for the standby server
+   - State switchover interval: 5 minutes
+   - Enable message authentication with a shared secret
+
+   ![Failover settings](images/task-10/05-failover-settings.png)
+
+4. Finish. The log shows each step as successful.
+
+   ![Failover successful](images/task-10/06-failover-success.png)
+
+**7. Promote ADC to a domain controller**
+
+1. From the PDC, **Add Roles and Features** on `ADC` > tick **Active Directory Domain Services** > Add Features > Install.
+2. Click **Promote this server to a domain controller**.
+3. Choose **Add a domain controller to an existing domain**, domain `FINAL.LOCAL`, and supply the domain Administrator credentials.
+
+   ![Promote ADC](images/task-10/07-promote-adc.png)
+
+4. Keep the default options (DNS server and Global Catalog), replicate from `PDC.FINAL.LOCAL`, finish the wizard and let the server restart.
+
+### Result
+
+**Active Directory Users and Computers > Domain Controllers** lists both `ADC` and `PDC` as domain controllers (Global Catalog) in `Default-First-Site-Name`.
+
+![Domain controllers](images/task-10/08-result.png)
 
 ## Task 11 - IIS web server on PDC and Core
 
