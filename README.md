@@ -671,4 +671,42 @@ The client is named `PC-11` with full name `PC-11.FINAL.LOCAL`, and its computer
 
 **Requirement:** Create a full server backup every day at 11:00 PM for the main server, with the backup destination on ADC.
 
-_Screenshots to be added._
+### Steps
+
+**1. Prepare the destination on ADC**
+
+On the PDC open `\\ADC\c$` (Run) and create the folder `backup-from-pdc` on ADC's C: drive. It is the backup destination.
+
+**2. Install Windows Server Backup on the PDC**
+
+1. **Server Manager > Manage > Add Roles and Features** > **Features** > tick **Windows Server Backup** > Next > Install.
+
+   ![Install Windows Server Backup](images/task-19/01-install-feature.png)
+
+**3. Create the backup schedule**
+
+1. **Tools > Windows Server Backup > Local Backup > Backup Schedule...**
+
+   ![Backup Schedule](images/task-19/02-backup-schedule.png)
+
+2. Select backup configuration: **Full server (recommended)**.
+
+   ![Full server](images/task-19/03-full-server.png)
+
+3. Specify backup time: **Once a day**, **11:00 PM**.
+
+   ![Once a day at 11:00 PM](images/task-19/04-backup-time.png)
+
+4. Destination type: **Back up to a shared network folder**.
+5. Location: `\\adc\c$\backup-from-pdc`, access control **Inherit**.
+
+   ![Remote shared folder on ADC](images/task-19/05-remote-folder.png)
+
+6. Next > **Finish**.
+
+### Result
+
+The wizard reports that the backup schedule was created and the first backup will run at 11:00 PM.
+
+![Backup schedule created](images/task-19/06-summary.png)
+
