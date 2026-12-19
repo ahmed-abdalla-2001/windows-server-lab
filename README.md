@@ -648,7 +648,24 @@ The Recycle Bin is enabled for the forest. Deleted users, groups and OUs now go 
 
 **Requirement:** Join a client machine to the domain.
 
-_Screenshots to be added._
+### Steps
+
+The client is a Windows 11 Pro VM (`Win11`). It must resolve `final.local`, so its DNS server is the PDC (192.168.1.2), which the DHCP scope from Task 9 hands out.
+
+1. On the client open **Settings > System > About > Domain or workgroup** (System Properties > **Computer Name** tab).
+2. Click **Change...**
+3. Under **Member of** select **Domain** and enter `FINAL.LOCAL`.
+
+   ![Join the domain](images/task-18/01-join-domain.png)
+
+4. Click OK, enter the credentials of a domain account allowed to join computers, and restart when asked.
+5. Sign in with a domain account (`FINAL\username`).
+
+### Result
+
+The client is named `PC-11` with full name `PC-11.FINAL.LOCAL`, and its computer account appears in **Active Directory Users and Computers > FINAL.LOCAL > Computers**.
+
+![Computer account in AD](images/task-18/02-computer-account.png)
 
 ## Task 19 - Daily full server backup
 
