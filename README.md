@@ -547,7 +547,41 @@ The client shows the network drive **Shared (S:)**.
 
 **Requirement:** Create a mapped network drive for a public folder where all domain users can edit, with a maximum quota of 2 GB.
 
-_Screenshots to be added._
+### Steps
+
+**1. Create and share the folder**
+
+1. Create the folder `C:\Public` on the PDC.
+2. Right-click it > **Properties > Sharing > Advanced Sharing...** > tick **Share this folder**, share name `Public`.
+3. Click **Permissions**, add `Domain Users` and allow **Change** (and Read) so every domain user can create and edit files.
+
+   ![Share the Public folder](images/task-15/01-share.png)
+
+**2. Set the 2 GB quota (FSRM)**
+
+1. **Tools > File Server Resource Manager > Quota Management > Quotas**, right-click > **Create Quota...**
+2. Quota path: `C:\Public`, **Create quota on path**.
+3. **Derive properties from this quota template**: `2 GB Limit` (hard limit, 2.00 GB). Click **Create**.
+
+   ![Create the quota](images/task-15/02-create-quota.png)
+
+**3. Map the drive with Group Policy**
+
+1. In **Group Policy Management**, create a GPO linked to `FINAL.LOCAL` named `Public-folder-mapDrive` and edit it.
+2. **User Configuration > Preferences > Windows Settings > Drive Maps** > right-click > **New > Mapped Drive**.
+3. Action: **Update**, location `\\PDC\Public`, label `Public`, drive letter **Use** `P` > OK.
+
+   ![Drive map](images/task-15/03-drive-map.png)
+
+### Apply and verify
+
+On a domain client run `gpupdate` (it runs as the signed-in user), then open **This PC**.
+
+### Result
+
+The client shows the network drive **Public (P:)** with a size of 2.00 GB, which is the quota limit.
+
+![Public drive on the client](images/task-15/04-result.png)
 
 ## Task 16 - Printer with black and white and time restriction
 
