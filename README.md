@@ -418,7 +418,28 @@ Under **Scope [192.168.1.0] final-scope > Address Pool**, the distribution range
 
 **Requirement:** Install the web server (IIS) on PDC and on the Core server, with the default IIS page.
 
-_Screenshots to be added._
+### Steps
+
+**On the PDC**
+
+1. **Server Manager > Manage > Add Roles and Features**, destination server `PDC.FINAL.LOCAL`.
+2. Tick **Web Server (IIS)** > **Add Features** (includes the IIS Management Console) > Next until **Install**.
+
+   ![Web Server (IIS) role on PDC](images/task-11/01-iis-role-pdc.png)
+
+**On the Core server (ADC)**
+
+1. Run **Add Roles and Features** again from the PDC and, on **Server Selection**, choose `ADC.FINAL.LOCAL` (192.168.1.3) as the destination. Core has no GUI, so the role is installed remotely.
+
+   ![Select ADC as destination](images/task-11/02-select-adc.png)
+
+2. Tick **Web Server (IIS)**, accept the role services and click **Install**.
+
+### Result
+
+On the PDC, **IIS Manager** shows **Sites > Default Web Site** running, and browsing to it displays the default "Internet Information Services" welcome page.
+
+![IIS on the PDC](images/task-11/03-result-pdc.png)
 
 ## Task 12 - DNS load balancing for www.final.local
 
